@@ -1,0 +1,14 @@
+{
+  "name": "student-dashboard-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student dashboard website with a small Node backend for saved profile, timetable, assignments, notes, and settings.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7",
+    "bcryptjs": "^2.4.3"
+  }
+}

@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<base target="_blank">
+</head>
+<body>
+    <!-- 3D Background -->
+    <div class="bg-3d" id="bg3d"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Main App -->
+    
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <h1>Student Dashboard</h1>
+        <p>Login to continue</p>
+        <form onsubmit="loginUser(event)">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit" class="btn-primary">Login / Signup</button>
+        </form>
+    </div>
+</div>
+
+<div class="app-container" id="app" style="display:none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="welcome-text">
+                Welcome back,
+                <span class="name" id="userName">Student</span>
+            </div>
+            <div class="profile-avatar" id="profileAvatar" onclick="openProfile()">S</div>
+        </div>
+
+        <!-- Assignment Timer -->
+        <div class="card-3d timer-card" id="timerCard">
+            <div class="timer-label">Next Assignment Due</div>
+            <div class="timer-display" id="timerDisplay">
+                <div class="timer-unit">
+                    <span class="number timer-urgent-green" id="days">00</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="timer-unit">
+                    <span class="number timer-urgent-green" id="hours">00</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="timer-unit">
+                    <span class="number timer-urgent-green" id="minutes">00</span>
+                    <span class="label">Mins</span>
+                </div>
+                <div class="timer-unit">
+                    <span class="number timer-urgent-green" id="seconds">00</span>
+                    <span class="label">Secs</span>
+                </div>
+            </div>
+            <div class="assignment-title" id="assignmentTitle">No assignments yet</div>
+            <div class="assignment-subject" id="assignmentSubject">Add your first assignment</div>
+        </div>
+
+        <!-- Assignments Section -->
+        <div class="section-title">Assignments</div>
+        <div id="assignmentsList"></div>
+
+        <!-- Next Class -->
+        <div class="card-3d next-class-card" id="nextClassCard">
+            <div class="next-class-header">
+                <span class="next-class-title">Next Class</span>
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <span>LIVE</span>
+                </div>
+            </div>
+            <div class="class-info" id="nextClassInfo">
+                <h3 id="nextClassName">No classes scheduled</h3>
+                <div class="class-meta">
+                    <span>Time: <span id="nextClassTime">--:--</span></span>
+                    <span>Location: <span id="nextClassLocation">---</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timetable Section -->
+        <div class="section-title">Timetable</div>
+        <div class="day-tabs" id="dayTabs"></div>
+        <div id="timetableList"></div>
+
+        <!-- Notes Section -->
+        <div class="section-title">Notes</div>
+        <div class="card-3d notes-main-card" onclick="openNotesDrive()" style="text-align: center; padding: 30px;">
+            <h3 style="margin-bottom: 8px;">Open Google Drive Notes</h3>
+            <p style="color: var(--text-dim); font-size: 14px;">Click to open your notes folder in Google Drive</p>
+            <div style="margin-top: 16px; padding: 10px 20px; background: var(--glass); border-radius: 12px; display: inline-block; font-size: 12px; color: var(--accent);">
+                drive.google.com/...
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 12px;">
+            <button class="btn-primary" style="width: auto; padding: 10px 24px; font-size: 14px;" onclick="changeNotesLink()">Change Drive Link</button>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="section-title">Settings</div>
+        <div class="card-3d">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h4>Cloud Sync</h4>
+                    <p>Sync data across devices</p>
+                </div>
+                <div class="toggle-switch" id="cloudSyncToggle" onclick="toggleCloudSync()"></div>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h4>Notifications</h4>
+                    <p>Class reminders & deadlines</p>
+                </div>
+                <div class="toggle-switch active" id="notifToggle" onclick="toggleNotifications()"></div>
+            </div>
+            
+<div class="setting-row">
+    <div class="setting-info">
+        <h4>Next Class Card</h4>
+        <p>Show or hide next class timer</p>
+    </div>
+    <div class="toggle-switch active" id="nextClassToggle" onclick="toggleNextClassCard()"></div>
+</div>
+
+<div class="setting-row">
+                <div class="setting-info">
+                    <h4>Export Data</h4>
+                    <p>Download as JSON file</p>
+                </div>
+                <button class="btn-primary" style="width: auto; padding: 8px 16px; font-size: 13px; margin: 0;" onclick="exportData()">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Button -->
+    <button class="add-btn" id="addBtn" onclick="showAddMenu()">+</button>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home')">
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('timetable')">
+            <span>Schedule</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('assignments')">
+            <span>Tasks</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('notes')">
+            <span>Notes</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile')">
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Profile</h2>
+                <button class="close-btn" onclick="closeProfile()">X</button>
+            </div>
+            <form onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="inputName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Branch / Specialization</label>
+                    <input type="text" id="inputBranch" placeholder="e.g., CSE, ECE">
+                </div>
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="inputRoll" placeholder="Enter roll number">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="inputPhone" placeholder="+91 9876543210">
+                </div>
+                <div class="form-group">
+                    <label>Current Semester</label>
+                    <input type="number" id="inputSemester" placeholder="e.g., 4" min="1" max="12">
+                </div>
+                <div class="form-group">
+                    <label>Current Year</label>
+                    <input type="text" id="inputYear" placeholder="e.g., 2nd Year">
+                </div>
+                <button type="submit" class="btn-primary">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="addModalTitle">Add New</h2>
+                <button class="close-btn" onclick="closeAddModal()">X</button>
+            </div>
+            <div id="addModalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+<footer class="footer-branding">DEEKSHITHA BM</footer>
+</body>
+
+</html>
